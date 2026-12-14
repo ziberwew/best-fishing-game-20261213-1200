@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Tide — read-the-bite tension reeling across 24 species, 4 spots, 4 weathers and a 12-quest ledger</title>
+<meta name="description" content="A three-day lantern festival fishing game: read the bite, fight the tension, fill the journal, meet the quota.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hud">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <div>
+      <h1>LANTERN TIDE</h1>
+      <p id="hud-sub">24 species · 4 spots · 4 weathers · 12 quests</p>
+    </div>
+  </div>
+  <div class="hud-cell" id="hud-day"></div>
+  <div class="hud-cell quota-cell">
+    <div class="hud-label" id="quota-label">Day quota</div>
+    <div class="quota-track"><div id="quota-fill"></div></div>
+  </div>
+  <div class="hud-cell" id="hud-coins"></div>
+  <div class="hud-cell" id="hud-basket"></div>
+  <div class="hud-cell" id="hud-casts" title="Casts of light left today"></div>
+  <div class="hud-actions">
+    <button id="btn-help" type="button" title="How to play (H)">?</button>
+    <button id="btn-mute" type="button" title="Sound on/off (M)">♪</button>
+  </div>
+</header>
+
+<main id="layout">
+  <section id="stage-wrap">
+    <canvas id="stage" width="960" height="640" aria-label="Lantern Tide fishing scene"></canvas>
+    <div id="overlay"></div>
+  </section>
+
+  <aside id="rail">
+    <div id="spot-picker" aria-label="Fishing spot"></div>
+    <div id="bait-picker" aria-label="Bait"></div>
+    <div id="rod-chip" aria-label="Current rod"></div>
+    <nav id="tabs" aria-label="Ledger panels">
+      <button type="button" data-tab="log" class="active">Day log</button>
+      <button type="button" data-tab="journal">Journal</button>
+      <button type="button" data-tab="market">Market</button>
+      <button type="button" data-tab="quests">Quests</button>
+    </nav>
+    <div id="panel"></div>
+  </aside>
+</main>
+
+<footer id="controls">
+  <span><kbd>W</kbd>/<kbd>S</kbd> depth</span>
+  <span><kbd>Hold SPACE</kbd> charge cast · release to throw</span>
+  <span><kbd>SPACE</kbd> on the <b class="bite-mark">!</b> to hook</span>
+  <span><kbd>Hold SPACE</kbd> reel · ease off when it runs</span>
+  <span><kbd>1–4</kbd> spot</span>
+  <span><kbd>Q</kbd>/<kbd>E</kbd> bait</span>
+  <span>Mouse works too — press, hold, release</span>
+</footer>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
